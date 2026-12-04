@@ -1,0 +1,9 @@
+PASS  the console is served at /
+PASS  a path with no file falls back to index.html
+PASS  a built asset is served as JavaScript
+PASS  a missing file next to a real asset is not served as that asset
+PASS  firebase.json asks for a year of caching on /assets/**
+PASS  firebase.json sends nosniff, no referrer and no framing on every path
+PASS  the page itself is not cached for a year
+SKIP  response headers: this Hosting emulator does not apply the headers block, so they are checked in firebase.json only
+7 passed, 0 failed

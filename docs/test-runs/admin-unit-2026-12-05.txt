@@ -1,0 +1,7 @@
+> test
+> vitest run
+ RUN  v5.1.2 C:/Projects/Professional/Projects/Apps/HoneyOS/admin
+ Test Files  1 passed | 1 skipped (2)
+      Tests  10 passed | 1 skipped (11)
+   Start at  01:22:15
+   Duration  986ms (environment 53%, tests 27%, import 17%, transform 2%, worker 1%)

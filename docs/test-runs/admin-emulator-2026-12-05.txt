@@ -1,0 +1,6 @@
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  01:22:28
+   Duration  5.13s (tests 99%, import 1%)

@@ -54,3 +54,11 @@ firestore-debug.log
 .env
 .env.*
 !.env.example
+
+# Firebase console, functions and emulator output
+node_modules/
+firebase/functions/lib/
+admin/dist/
+*-debug.log
+.firebase/
+admin/.env

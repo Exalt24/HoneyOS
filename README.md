@@ -10,6 +10,8 @@ A voice-driven desktop operating-system simulation in Flutter: boot, pick a user
 
 12 unit and widget tests pass, and `flutter analyze` reports no issues. 24 security-rule checks pass against both the emulator and a real Firebase project on the free Spark plan.
 
+Added on 2026-12-05: a React operations console, three Cloud Functions and a Hosting setup on the same Firebase project, all run against the local emulators. 33 end to end checks pass on the functions and the new rules, 14 unit tests and 12 of 12 deliberate breaks are caught, and the console has 10 component tests plus one run of its real client against the emulators ([section](#operations-console-cloud-functions-and-hosting)).
+
 ## What it is
 
 HoneyOS started as a university project about modelling an operating-system interface with voice as the main input. It boots into a hexagon user picker, logs users in, and gives each of them a small file system. You say "Honey, tell me the date, please" and the assistant answers. A command has to start with "honey" and end with "please".
@@ -33,6 +35,29 @@ The original app was written against Firebase packages from early 2024. It used 
 | The default Flutter counter test | 12 tests: voice-command parsing, account rules and the boot and setup screens |
 
 The first sign-in on a brand-new project creates the shared disk document by itself. The rules allow exactly that one document, so there is no seed script any more.
+
+## Operations console, Cloud Functions and Hosting
+
+*Built and tested against the Firebase emulators (Auth, Firestore, Functions, Hosting) on one machine. Nothing here is deployed: Cloud Functions need the Blaze plan to deploy, and the Hosting deploy needs a Firebase CLI sign in that was not done.*
+
+The Flutter app is the end user side. The same Firebase project now also has an administrator side:
+
+- **`admin/`** is a React 19 and TypeScript console built with Vite. A person signs in with the same username and password as the Flutter app (the username maps to the same address, see `admin/src/accounts.ts`). An administrator sees every person, their files, folders and size, and can make someone else an administrator or a member. A person who is not an administrator sees a message and one button that works once.
+- **`firebase/functions/`** holds three Cloud Functions (Node 22, TypeScript, firebase-functions 7). `fileStats` is a Firestore trigger that keeps per person counters in `userStats`, and it records each event id in the same transaction so a repeated delivery changes nothing. `setUserRole` is a callable that sets a `role` custom claim; only an administrator can call it, and nobody can change their own role, so the last administrator cannot lock the console out. `claimFirstAdmin` makes the first signed in caller an administrator once, and two callers at the same moment cannot both win. `adminSummary` returns the rows for the console and refuses anyone who is not an administrator.
+- **`firebase/firestore.rules`** gained `userStats/{uid}`: a person reads their own counters, an administrator reads anyone's, and no client writes them. Everything the functions write on their own (`statEvents`, `roleChanges`, `meta`) stays closed to clients.
+- **Hosting** is set up in `firebase/firebase.json`: the built console is served, any other path falls back to `index.html`, built assets get a year of caching and every response gets nosniff, no referrer and no framing headers.
+
+```bash
+cd firebase/functions && npm ci && npm test       # 14 unit tests, then 33 checks against the auth, firestore and functions emulators
+cd admin && npm ci && npm run check               # type check, build and 10 component tests
+cd admin && npm run test:emulator                 # the real client code: sign in by username, claim the first administrator, list people
+node firebase/hosting_check.mjs                   # needs the Hosting emulator, see the file's first lines
+python firebase/functions/scripts/mutation_check.py all   # 12 guards removed one at a time, each must fail a test
+```
+
+The runs are saved in [`docs/test-runs/`](docs/test-runs/). While it was written the mutation check refused two of its own mutants because they did not compile (a red run on a build error proves nothing), and both were changed to edits that compile.
+
+What the emulators could not show: the Hosting emulator in firebase-tools 15.34 serves files and rewrites but does not apply the `headers` block (a one rule config fails the same way), so the header rules are checked in `firebase.json` only and the check prints a SKIP line. The Spark plan has no Cloud Functions deploy, so the functions have not run on Google's servers. The browser console was type checked, built and tested with a component library, and its real client was run against the emulators, but it was not clicked through in a browser.
 
 ## Architecture
 
@@ -114,7 +139,7 @@ Earlier versions of this repo committed the Firebase client config of my origina
 
 ## Stack
 
-Flutter and Dart, `firebase_auth`, `cloud_firestore`, `firebase_core`, `speech_to_text`, `flutter_tts`, `file_picker`, `open_file`, `hexagon`, `package:web`.
+Flutter and Dart, `firebase_auth`, `cloud_firestore`, `firebase_core`, `speech_to_text`, `flutter_tts`, `file_picker`, `open_file`, `hexagon`, `package:web`. The console and functions: React 19, Vite, TypeScript, the Firebase JS SDK, firebase-admin and firebase-functions on Node 22, the Firebase Emulator Suite, Vitest and Testing Library.
 
 ## License
 

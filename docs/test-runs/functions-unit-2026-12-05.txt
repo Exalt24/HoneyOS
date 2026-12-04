@@ -1,0 +1,17 @@
+✔ an administrator may set another person to member or admin (0.6423ms)
+✔ no caller is refused as unauthenticated (0.0775ms)
+✔ a member or a caller with no role is refused (0.0543ms)
+✔ a bad uid is refused (0.5412ms)
+✔ a role outside the list is refused (0.1278ms)
+✔ an administrator cannot change their own role (0.0906ms)
+✔ creating a file counts one file and its bytes (1.3198ms)
+✔ creating a folder counts one folder and no bytes (0.1293ms)
+✔ deleting a file takes it back out (0.1533ms)
+✔ editing a file changes only the bytes (0.1242ms)
+✔ an edit that changes nothing yields no deltas (0.1122ms)
+✔ the shared disk document has no owner and counts for nobody (0.0576ms)
+✔ an item moved to another owner moves its counts with it (5.9487ms)
+✔ content that is not a string counts as zero bytes (0.0982ms)
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0

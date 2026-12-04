@@ -69,7 +69,15 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.userId == request.auth.uid;
     }
 
-    // Anything else is closed.
+    // userStats/{uid}: counters kept by the fileStats Cloud Function. A person reads their own;
+    // an administrator (the `role` custom claim set by the setUserRole function) reads anyone's.
+    // No client writes them, the function uses the Admin SDK, which skips these rules.
+    match /userStats/{uid} {
+      allow read: if ownsUser(uid) || (signedIn() && request.auth.token.role == 'admin');
+      allow write: if false;
+    }
+
+    // Anything else is closed (statEvents, roleChanges and meta are written by functions only).
     match /{document=**} {
       allow read, write: if false;
     }

@@ -1,0 +1,17 @@
+firebase/functions/scripts/mutation_check.py, run 2026-12-05 (unit layer then end to end layer).
+Each line is one guard removed on its own; "caught" means a real test failed (the edit compiled, so a build error is not what failed).
+
+caught   unit setUserRole no longer needs an administrator
+caught   unit an administrator may change their own role
+caught   unit any role string is accepted
+caught   unit a missing sign in is reported as the wrong refusal
+caught   unit the old copy of an edited item is not taken out
+caught   unit a folder counts as a file
+caught   e2e  a repeated event id is applied twice
+caught   e2e  the first administrator can be claimed again
+caught   e2e  adminSummary no longer needs an administrator
+caught   e2e  setUserRole lets a member through
+caught   e2e  any signed in person reads anyone's counters
+caught   e2e  a client may write counters
+
+12 of 12 caught

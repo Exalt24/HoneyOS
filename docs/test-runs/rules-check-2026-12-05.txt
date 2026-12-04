@@ -1,0 +1,5 @@
+PASS  an owner can rename their folder
+PASS  an owner cannot hand a folder to someone else
+PASS  everything outside users and FileSystem is closed
+PASS  a user can delete their own profile
+24 passed, 0 failed

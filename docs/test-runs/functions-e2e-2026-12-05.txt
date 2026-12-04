@@ -1,0 +1,47 @@
+PASS  profile created for Ann
+PASS  profile created for Ben
+PASS  profile created for Cy
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  two simultaneous claims: exactly one wins and one is refused as already claimed
+PASS  the winner now carries the admin claim
+PASS  the loser carries no role
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  a later claim from a third person is refused
+>  {"verifications":{"app":"MISSING","auth":"MISSING"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  a claim with no sign-in is refused
+PASS  a folder is created
+PASS  a file is created
+PASS  a second file is created
+PASS  trigger: 2 files, 1 folder, 8 bytes
+PASS  trigger: an edit changes only the bytes (14)
+PASS  trigger: a delete takes the file back out
+PASS  first delivery of an event id applies
+PASS  the same event id delivered again is ignored
+PASS  a person reads their own counters
+PASS  a person cannot read someone else's counters
+PASS  an administrator reads anyone's counters
+PASS  no one can write counters from a client
+PASS  the first-admin marker is closed to clients
+>  {"verifications":{"app":"MISSING","auth":"MISSING"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  setUserRole with no sign-in is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  setUserRole by a member is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  setUserRole on yourself is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  setUserRole with a role outside the list is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  setUserRole with no uid is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  setUserRole by an administrator succeeds (positive control)
+PASS  the new role is in the person's token after a refresh
+PASS  the role change log is closed to clients
+>  {"verifications":{"app":"MISSING","auth":"MISSING"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  adminSummary with no sign-in is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  adminSummary for a member is refused
+>  {"verifications":{"app":"MISSING","auth":"VALID"},"logging.googleapis.com/labels":{"firebase-log-type":"callable-request-verification"},"severity":"DEBUG","message":"Callable request verification passed"}
+PASS  adminSummary lists all three people by name
+PASS  adminSummary carries the counters and the role
+33 passed, 0 failed
