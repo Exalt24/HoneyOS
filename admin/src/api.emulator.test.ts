@@ -5,6 +5,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { createApi } from './api';
 import { usernameToEmail } from './accounts';
 
+// the console has no Node types installed (it is a browser app), so the one value read here is declared
+declare const process: { env: Record<string, string | undefined> };
 const on = !!process.env.FIREBASE_AUTH_EMULATOR_HOST; // set by emulators:exec
 const AUTH = 'http://127.0.0.1:9099/identitytoolkit.googleapis.com/v1';
 
