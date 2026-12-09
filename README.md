@@ -38,13 +38,13 @@ The first sign-in on a brand-new project creates the shared disk document by its
 
 ## Operations console, Cloud Functions and Hosting
 
-*Built and tested against the Firebase emulators (Auth, Firestore, Functions, Hosting) on one machine. Nothing here is deployed: Cloud Functions need the Blaze plan to deploy, and the Hosting deploy needs a Firebase CLI sign in that was not done.*
+*Built and tested against the Firebase emulators (Auth, Firestore, Functions, Hosting) on one machine. Deploying the Cloud Functions needs the Blaze plan, and deploying Hosting needs a Firebase CLI sign in.*
 
 The Flutter app is the end user side. The same Firebase project now also has an administrator side:
 
 - **`admin/`** is a React 19 and TypeScript console built with Vite. A person signs in with the same username and password as the Flutter app (the username maps to the same address, see `admin/src/accounts.ts`). An administrator sees every person, their files, folders and size, and can make someone else an administrator or a member. A person who is not an administrator sees a message and one button that works once.
 - **`firebase/functions/`** holds three Cloud Functions (Node 22, TypeScript, firebase-functions 7). `fileStats` is a Firestore trigger that keeps per person counters in `userStats`, and it records each event id in the same transaction so a repeated delivery changes nothing. `setUserRole` is a callable that sets a `role` custom claim; only an administrator can call it, and nobody can change their own role, so the last administrator cannot lock the console out. `claimFirstAdmin` makes the first signed in caller an administrator once, and two callers at the same moment cannot both win. `adminSummary` returns the rows for the console and refuses anyone who is not an administrator.
-- **`firebase/firestore.rules`** gained `userStats/{uid}`: a person reads their own counters, an administrator reads anyone's, and no client writes them. Everything the functions write on their own (`statEvents`, `roleChanges`, `meta`) stays closed to clients.
+- **`firebase/firestore.rules`** gained `userStats/{uid}`: a person reads their own counters, an administrator reads anyone's, and only the Cloud Functions write them. Everything the functions write on their own (`statEvents`, `roleChanges`, `meta`) stays closed to clients.
 - **Hosting** is set up in `firebase/firebase.json`: the built console is served, any other path falls back to `index.html`, built assets get a year of caching and every response gets nosniff, no referrer and no framing headers.
 
 ```bash
@@ -57,7 +57,7 @@ python firebase/functions/scripts/mutation_check.py all   # 12 guards removed on
 
 The runs are saved in [`docs/test-runs/`](docs/test-runs/). While it was written the mutation check refused two of its own mutants because they did not compile (a red run on a build error proves nothing), and both were changed to edits that compile.
 
-What the emulators could not show: the Hosting emulator in firebase-tools 15.34 serves files and rewrites but does not apply the `headers` block (a one rule config fails the same way), so the header rules are checked in `firebase.json` only and the check prints a SKIP line. The Spark plan has no Cloud Functions deploy, so the functions have not run on Google's servers. The browser console was type checked, built and tested with a component library, and its real client was run against the emulators, but it was not clicked through in a browser.
+What the emulators could not show: the Hosting emulator in firebase-tools 15.34 serves files and rewrites but does not apply the `headers` block (a one rule config fails the same way), so the header rules are checked in `firebase.json` only and the check prints a SKIP line. The Spark plan has no Cloud Functions deploy, so the functions are written and tested against the Functions emulator. The browser console was type checked, built and tested with a component library, and its real client was run against the emulators, but it was not clicked through in a browser.
 
 ## Architecture
 
