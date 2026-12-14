@@ -127,6 +127,7 @@ The second form runs against your hosted project and deletes everything it creat
 ## Notes worth knowing
 
 - **Web only.** The voice features use the browser's speech APIs. The platform folders (`android`, `ios`, `windows` and so on) are the unmodified Flutter scaffold. Only the web target is built and tested.
+- **FlutLab's online IDE imports the repo but cannot build it.** I cloned it into FlutLab from the public URL on 2026-12-15 and it opened with the full file tree. FlutLab ships Flutter 3.41 with Dart 3.11.5, so `pub get` stopped on the project's Dart 3.13 requirement and nothing was run there.
 - **The microphone path is checked with injected phrases.** Headless Chromium has no speech engine, so the recording and my checks inject recognized phrases. Live speech uses the recognizer that Chrome and Edge provide.
 - **The profile list is public.** Names and small pictures are readable by anyone, because the user picker shows them before login. Passwords are never in Firestore.
 - **A username is not a mailbox.** The generated address is never mailed, so there is no password reset.
