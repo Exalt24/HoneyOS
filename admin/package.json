@@ -10,7 +10,7 @@
     "test:emulator": "npx firebase-tools emulators:exec --only auth,firestore,functions --project demo-honeyos --config ../firebase/firebase.json \"npx vitest run src/api.emulator.test.ts\""
   },
   "dependencies": {
-    "firebase": "^13.4.0",
+    "firebase": "^13.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
